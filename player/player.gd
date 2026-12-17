@@ -1,11 +1,15 @@
 extends CharacterBody2D
 
+class_name Player
 
 var shot_str = 700.0
 
 const GRAVITY = 680.0
 const MAX_VEL_Y = 300
 const MIN_VEL_Y = -100000000
+
+func _ready() -> void:
+	Gamestate.player = self
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():

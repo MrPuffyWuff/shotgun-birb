@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://bs7nnv5aa6e2w"]
 
-[ext_resource type="Script" uid="uid://chjq46b25cm27" path="res://enemies/spike ball/spike_ball.gd" id="1_d6qew"]
+[ext_resource type="Script" uid="uid://chjq46b25cm27" path="res://enemies/spike_ball/spike_ball.gd" id="1_d6qew"]
 [ext_resource type="Texture2D" uid="uid://qosafhgsp3p1" path="res://assets/spike_ball.png" id="2_e7u2c"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dssgr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ex6w"]
 atlas = ExtResource("2_e7u2c")
@@ -41,11 +39,26 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="SpikeBall" type="CharacterBody2D" unique_id=2132229502]
-script = ExtResource("1_d6qew")
+[sub_resource type="CircleShape2D" id="CircleShape2D_d6qew"]
+radius = 6.0827627
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=756066606]
-shape = SubResource("RectangleShape2D_dssgr")
+[sub_resource type="CircleShape2D" id="CircleShape2D_xwkvk"]
+
+[node name="SpikeBall" type="CharacterBody2D" unique_id=2132229502]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_d6qew")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=701620934]
 sprite_frames = SubResource("SpriteFrames_ve1gu")
+autoplay = "default"
+
+[node name="HitBox" type="Area2D" parent="." unique_id=2074488337]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1215066950]
+shape = SubResource("CircleShape2D_d6qew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=396566301]
+shape = SubResource("CircleShape2D_xwkvk")
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

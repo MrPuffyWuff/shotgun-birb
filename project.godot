@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Shotgun Birb"
-run/main_scene="uid://cmllcmfd2dhch"
+run/main_scene="uid://b50i8bji0ry4e"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Gamestate="*uid://s1n8dewdwmd2"
 
 [display]
 

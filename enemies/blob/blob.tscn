@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://blxf4avddotyk"]
+
+[ext_resource type="Texture2D" uid="uid://dvpacf2xb2wd0" path="res://assets/blob.png" id="1_7o7qg"]
+[ext_resource type="Script" uid="uid://b7nlfa1n6x0tm" path="res://enemies/blob/blob.gd" id="1_dh8h3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dh8h3"]
+atlas = ExtResource("1_7o7qg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qj40d"]
+atlas = ExtResource("1_7o7qg")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0u2fe"]
+atlas = ExtResource("1_7o7qg")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dslk4"]
+atlas = ExtResource("1_7o7qg")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p8bqk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dh8h3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qj40d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0u2fe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dslk4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7o7qg"]
+radius = 6.0827627
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yxptt"]
+radius = 15.0
+
+[node name="Blob" type="CharacterBody2D" unique_id=1381137893]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_dh8h3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=242080885]
+sprite_frames = SubResource("SpriteFrames_p8bqk")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=706419235]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1158434105]
+shape = SubResource("CircleShape2D_7o7qg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1888050750]
+shape = SubResource("CircleShape2D_yxptt")
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
