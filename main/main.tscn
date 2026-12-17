@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cmllcmfd2dhch"]
+
+[ext_resource type="PackedScene" uid="uid://drxaoqbb8w01n" path="res://player/player.tscn" id="1_53q0u"]
+[ext_resource type="PackedScene" uid="uid://dryu5738qk8qf" path="res://main/background.tscn" id="1_xwkvk"]
+[ext_resource type="PackedScene" uid="uid://bs7nnv5aa6e2w" path="res://enemies/spike ball/spike_ball.tscn" id="2_pjrb6"]
+
+[node name="Main" type="Node2D" unique_id=145662896]
+
+[node name="Background" parent="." unique_id=643275806 instance=ExtResource("1_xwkvk")]
+
+[node name="Player" parent="." unique_id=1525472186 instance=ExtResource("1_53q0u")]
+position = Vector2(-52, -33)
+
+[node name="SpikeBall" parent="." unique_id=2132229502 instance=ExtResource("2_pjrb6")]
+position = Vector2(-390, -6)

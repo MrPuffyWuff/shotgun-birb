@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dryu5738qk8qf"]
+
+[sub_resource type="Gradient" id="Gradient_jhl0c"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jhl0c"]
+gradient = SubResource("Gradient_jhl0c")
+width = 2
+height = 2
+
+[sub_resource type="Gradient" id="Gradient_3vsox"]
+offsets = PackedFloat32Array(0, 0.23316061, 0.69948184, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Background" type="Node2D" unique_id=643275806]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=991512672]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(960, 540)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Parallax2D" unique_id=1623168322]
+position = Vector2(480, 270)
+amount = 30
+texture = SubResource("GradientTexture2D_jhl0c")
+lifetime = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(480, 270)
+gravity = Vector2(0, 0)
+color_ramp = SubResource("Gradient_3vsox")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=239869320]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(960, 540)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Parallax2D2" unique_id=479372078]
+position = Vector2(480, 270)
+amount = 30
+texture = SubResource("GradientTexture2D_jhl0c")
+lifetime = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(480, 270)
+gravity = Vector2(0, 0)
+color_ramp = SubResource("Gradient_3vsox")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=804961234]
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(59, 41)
+repeat_size = Vector2(960, 540)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Parallax2D3" unique_id=102599810]
+position = Vector2(480, 270)
+amount = 30
+texture = SubResource("GradientTexture2D_jhl0c")
+lifetime = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(480, 270)
+gravity = Vector2(0, 0)
+color_ramp = SubResource("Gradient_3vsox")

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bs7nnv5aa6e2w"]
+
+[ext_resource type="Script" uid="uid://chjq46b25cm27" path="res://enemies/spike ball/spike_ball.gd" id="1_d6qew"]
+[ext_resource type="Texture2D" uid="uid://qosafhgsp3p1" path="res://assets/spike_ball.png" id="2_e7u2c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dssgr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ex6w"]
+atlas = ExtResource("2_e7u2c")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbwvw"]
+atlas = ExtResource("2_e7u2c")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6nmu"]
+atlas = ExtResource("2_e7u2c")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncgj5"]
+atlas = ExtResource("2_e7u2c")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ve1gu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ex6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbwvw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6nmu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncgj5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SpikeBall" type="CharacterBody2D" unique_id=2132229502]
+script = ExtResource("1_d6qew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=756066606]
+shape = SubResource("RectangleShape2D_dssgr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=701620934]
+sprite_frames = SubResource("SpriteFrames_ve1gu")
